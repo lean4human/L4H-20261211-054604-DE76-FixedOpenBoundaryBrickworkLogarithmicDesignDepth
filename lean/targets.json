@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-054604-DE76-FixedOpenBoundaryBrickworkLogarithmicDesignDepth",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For the full, fixed one-dimensional brickwork architecture with open boundaries, is the depth required to form a multiplicative approximate unitary two-design at most logarithmic in the number of sites? This is the logarithmic-depth upper-bound question explicitly posed in the introduction and Section Four of the source.\n\nPrecisely, for every integer local dimension $q\\ge 2$ and every fixed accuracy $0<\\epsilon<1$, do there exist a real constant $C>0$ and an integer $N\\ge 2$ such that, for every integer $n\\ge N$, there is an integer depth $d\\ge 0$ satisfying\n$$d\\le C\\log n,$$\nfor which the brickwork second-moment channel $\\Phi_{n,q,d}$ is an $\\epsilon$-approximate unitary two-design in the multiplicative sense? Equivalently, both of the maps\n$$\n(1+\\epsilon)\\Phi_{\\mathrm{Haar}}-\\Phi_{n,q,d},\n\\qquad\n\\Phi_{n,q,d}-(1-\\epsilon)\\Phi_{\\mathrm{Haar}}\n$$\nmust be completely positive. Here $C$ and $N$ may depend on $q$ and $\\epsilon$. This would supply the logarithmic upper bound on the depth required for all experiments to converge, matching the logarithmic-in-system-size lower bound from collision probabilities.",
+          "title": "Logarithmic approximate two-design depth of the fixed open-boundary brickwork",
+          "value": "Prove or disprove the logarithmic depth upper bound for relative-error unitary two-design formation in the uncensored open-boundary brickwork at every fixed local dimension and fixed accuracy."
+        },
+        "zh": {
+          "statement": "对于门的位置完全固定、保留全部交替层且具有开放边界的一维砖墙架构，形成乘性误差意义下的近似酉二设计所需深度是否至多为站点数的对数阶？这是原文引言及第四节明确提出的对数深度上界子问。\n\n确切地说，对于任意整数局部维数 $q\\ge 2$ 和任意固定精度 $0<\\epsilon<1$，是否存在实常数 $C>0$ 和整数 $N\\ge 2$，使得对于每个整数 $n\\ge N$，都存在整数深度 $d\\ge 0$ 满足\n$$d\\le C\\log n,$$\n并且砖墙的二阶矩通道 $\\Phi_{n,q,d}$ 构成乘性误差意义下的 $\\epsilon$-近似酉二设计？等价地，下列两个映射均须完全正：\n$$\n(1+\\epsilon)\\Phi_{\\mathrm{Haar}}-\\Phi_{n,q,d},\n\\qquad\n\\Phi_{n,q,d}-(1-\\epsilon)\\Phi_{\\mathrm{Haar}}.\n$$\n其中 $C$ 和 $N$ 可以依赖于 $q$ 和 $\\epsilon$。肯定答案将给出使所有实验收敛所需深度的对数阶上界，与碰撞概率导出的关于系统规模的对数阶下界相匹配。",
+          "title": "固定开放边界砖墙的近似二设计对数深度问题",
+          "value": "证明或否证在每个固定局部维数及固定精度下，保留全部门的开放边界砖墙达到乘性误差意义下近似酉二设计的对数深度上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Daniel Belkin",
+          "James Allen",
+          "Bryan K. Clark"
+        ],
+        "locator": "Page two, Introduction, paragraph on the one-dimensional brickwork. Page ten, Section Four, subsection One, Prior work. Page eleven, Section Four, subsection Two, Results, open-boundary architecture.",
+        "path": "README.md",
+        "prior_credit": "Belkin, Allen and Clark pose logarithmic depth for the full fixed brickwork as an open expectation and provide numerical evidence for the open-boundary architecture. Their discussion credits earlier logarithmic-depth anticoncentration bounds to Dalzell and logarithmic-depth approximate designs for architectures with some gates removed to Schuster, Haferkamp and Huang, and LaRacuente and Leditzky.",
+        "revision": "9941538e98662caa77bc160030e31bb6d4542bdc",
+        "sha256": "0af793ab9bfa7d84ebc5864ab9779b16a6625dfac62828fdf37c2a4c8f115c79"
+      },
+      "state": "preparing",
+      "target_digest": "79c0402dd9cb24127d8903505ff864ecf3b00e53e15a57bf70c794dcabd71a72"
+    }
+  }
 }
