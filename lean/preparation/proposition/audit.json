@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The lower threshold is inclusive and can be increased without changing the asymptotic assertion. The allowed depths start at zero.",
+      "clause": "quantifiers-and-depth",
+      "conclusion": "The last existential in the Lean target bounds the real cast of the same depth whose channel satisfies both inequalities, so the assertion gives an asymptotic upper bound on design depth.",
+      "definitions": "Local dimension, site count and depth are natural numbers. The constant, tolerance and logarithmic bound use real numbers.",
+      "dependencies": "The natural logarithm fixes a base for the bound. Any other fixed base greater than one would rescale the positive constant.",
+      "hypotheses": "Local dimension is at least two, tolerance is strictly between zero and one, the constant is positive, and the threshold site count is at least two.",
+      "nonvacuity": "The admissible tolerance interval is inhabited, and every finite threshold leaves infinitely many admissible site counts.",
+      "quantifiers": "For every natural local dimension and every real tolerance in the stated open interval, the two witnesses are chosen before the site count and the depth. The joint conclusion then chooses a depth for each eligible site count.",
+      "scope_and_credit": "Belkin, Allen and Clark pose the upper bound in the introduction and Section Four. The chosen constants may depend on local dimension and the fixed tolerance.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The rightmost endpoint cannot initiate a gate, the leftmost endpoint has no predecessor, and an empty matching acts by the identity.",
+      "clause": "fixed-open-boundary-layers",
+      "conclusion": "The product over selected disjoint edges and idle sites gives the entry of the full layer moment, with the expectation factoring over independent gates.",
+      "definitions": "The pair restriction groups the two endpoint labels within each of four replicas. A separate restriction takes the four labels of a single idle site.",
+      "dependencies": "Independence and the site partition give the tensor product factors. Gate sampling is the normalized Haar measure on the two-site system.",
+      "hypotheses": "The gate factor requires a valid right endpoint and parity agreement. Idle factors impose an identity entry where neither incident chain edge is active.",
+      "nonvacuity": "The first layer has the edge between the first two sites for every admitted site count, and the definition also covers the empty second matching at two sites.",
+      "quantifiers": "For each admitted site count and each layer number, the two products range over the whole finite chain, with each gate determined by its left endpoint.",
+      "scope_and_credit": "Section Four studies the full brickwork. Its results subsection explicitly selects the open-boundary circuit. Alternating parity fixes the first layer convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity and swap vectors are independent already in dimension two, which covers the smallest dimension allowed by the general projector formula.",
+      "clause": "haar-projectors",
+      "conclusion": "The two diagonal Gram-inverse terms have coefficient one over the square of the dimension minus one. Both cross terms have the negative coefficient obtained by dividing that value by the dimension.",
+      "definitions": "The two indicator vectors encode the vectorized identity and swap. Their squared norms are the square of the dimension, and their mutual inner product is the dimension.",
+      "dependencies": "Normalized Haar averaging projects the unitary representation onto its invariant space. The two-copy permutation commutant supplies the two spanning vectors.",
+      "hypotheses": "The dimension is greater than one for both uses. The Gram determinant and both denominators are consequently nonzero.",
+      "nonvacuity": "The two vectors have distinct support and the Gram matrix is invertible, so their span is a genuine two-dimensional invariant space.",
+      "quantifiers": "The entry formula applies at any finite dimension used by the target, with separately instantiated local-pair and full-system dimensions.",
+      "scope_and_credit": "Equation Three and Appendix A supply the moment convention and permutation basis. The entry formula uses unnormalized spanning vectors with the corresponding Gram inverse.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At two sites the global unitary dimension coincides with the dimension used for the first two-site gate.",
+      "clause": "global-haar-reference",
+      "conclusion": "The global reference is the second moment for the unitary group on the full tensor-product system and sets the common reference for the upper and lower channel comparisons.",
+      "definitions": "The configuration type is the space of site labels. Its cardinality is the local dimension raised to the number of sites, which is the argument of the global Haar entry.",
+      "dependencies": "The global reference reuses the exact two-copy projector and the same ordered four-replica basis as the circuit moment.",
+      "hypotheses": "The site count and local dimension bounds guarantee a valid global projector with dimension greater than one.",
+      "nonvacuity": "The global Haar moment preserves the identity permutation vector, which is nonzero for all the admitted site and dimension parameters.",
+      "quantifiers": "At each admissible site count and local dimension a single global Haar reference is fixed and used for all depths.",
+      "scope_and_credit": "Equation Five of the source compares with Haar measure over the global Hilbert space. Appendix A subsection Seven discusses its Choi eigenvalues.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty product is the identity moment at depth zero, and depth one consists of the single layer with even left endpoints.",
+      "clause": "circuit-moment-and-chronology",
+      "conclusion": "The reversed list places later layers to the left in the matrix product. Reshuffling this product represents the conjugation channel in Equation Two.",
+      "definitions": "The chronological circuit has the latest unitary on the left. Equation Three uses the entrywise conjugate representation in the first two replicas and the original representation in the last two.",
+      "dependencies": "This correspondence uses multiplicativity of the tensor representation and independence of the layer samples, with the explicit matrix entries supplied by the Haar projector.",
+      "hypotheses": "The gates in each layer and across layers are independent. Thus the expected representation of the chronological product is the ordered product of the layer moments.",
+      "nonvacuity": "Every finite depth determines a finite complete product of square matrices, including the unit matrix for an empty list.",
+      "quantifiers": "The circuit definition takes any natural depth. Its list contains one entry for each layer number strictly below the chosen depth.",
+      "scope_and_credit": "The source conventions are Equations Two and Three and the alternating-layer treatment in Appendix A subsection Eight. The source proposition allows both parities of depth.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The paper normalizes its Choi matrix by the two-copy input dimension and orders output before input. A positive common scaling and a tensor-factor permutation preserve both positivity tests.",
+      "clause": "choi-test",
+      "conclusion": "Hermitian symmetry and nonnegativity of the real quadratic form are exactly positive semidefiniteness for the reshuffled complex matrix.",
+      "definitions": "An entry with moment row given by the two input indices and moment column given by the two output indices is placed at the Choi row and column pairing input with output.",
+      "dependencies": "Section Two gives the moment convention and Appendix A subsection One, Equations Thirty-Two and Thirty-Three, gives the Choi criterion for the order comparison.",
+      "hypotheses": "Choi positivity applies to complex-linear maps on finite matrix algebras. Both differences of second-moment channels meet that structural condition.",
+      "nonvacuity": "All tensor-product dimensions are positive and the vector quantifier includes every nonzero direction, including any direction in a Haar kernel.",
+      "quantifiers": "The finite Choi test ranges over every pair of indices for Hermitian symmetry and every complex vector for the quadratic form condition.",
+      "scope_and_credit": "The test concerns the Choi matrices of channel differences. The vectorized-moment positivity studied for the separate permuted architecture has its own source question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bounds apply on the whole Choi space, including singular directions of the Haar matrix. Equality in either matrix ordering is allowed.",
+      "clause": "two-sided-multiplicative-design",
+      "conclusion": "The first positivity condition bounds the circuit above by the scaled Haar reference. The second bounds it below by the other scaled Haar reference.",
+      "definitions": "The two signed differences compare the circuit Choi matrix with the global Haar Choi matrix scaled by one plus or one minus the tolerance.",
+      "dependencies": "Section Two, Equations Two through Five, specifies the order, and Appendix A subsection One makes the equivalent pair of Choi conditions explicit.",
+      "hypotheses": "The tolerance belongs to the open unit interval. The real scalar factors are embedded in the complex matrix space where both channel differences are tested.",
+      "nonvacuity": "The problem requires both comparisons for all sufficiently large systems. The logarithmic collision lower bound explains why the matching upper bound is substantive.",
+      "quantifiers": "For each site count above the threshold both operator inequalities are imposed on the same depth witnessing the logarithmic bound.",
+      "scope_and_credit": "The frozen target asserts the positive direction of the external upper-bound question. The exact asymptotic model and the higher-moment extension are separate questions in the source.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c85d8ec0c79d8f3ee41d9486338eb20df85a92aa86850885bbea229af56c5eb7",
+  "repository": "lean4human/L4H-20261211-054604-DE76-FixedOpenBoundaryBrickworkLogarithmicDesignDepth",
+  "reviewer_operation": "site-review-Brmnfxcm3PaCPEXpAfPTDfFJv3GO6v8pXdc4e-i5brg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The introduction and Section Four give the open logarithmic upper-bound question and locate the full fixed open-boundary architecture. The clauses account for the parameter order, every gate and idle site, the local and global Haar references, chronological composition, the complete positivity criterion and both directions of the multiplicative comparison. The Choi tensor order and normalization preserve the two matrix inequalities. The independent questions about an exact semi-empirical formula and higher moments have their own locations in Section Seven.",
+  "source_digest": "0af793ab9bfa7d84ebc5864ab9779b16a6625dfac62828fdf37c2a4c8f115c79",
+  "target_id": "proposition"
+}

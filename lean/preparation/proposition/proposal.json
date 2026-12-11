@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Precisely, for every integer local dimension $q\\ge 2$ and every fixed accuracy $0<\\epsilon<1$, do there exist a real constant $C>0$ and an integer $N\\ge 2$ such that, for every integer $n\\ge N$, there is an integer depth $d\\ge 0$ satisfying\n$$d\\le C\\log n,$$\nfor which the brickwork second-moment channel $\\Phi_{n,q,d}$ is an $\\epsilon$-approximate unitary two-design in the multiplicative sense?",
+      "id": "quantifiers-and-depth",
+      "lean_fragment": "∀ q : ℕ, 2 ≤ q →\n    ∀ ε : ℝ, 0 < ε → ε < 1 →\n    ∃ C : ℝ, 0 < C ∧\n      ∃ N : ℕ, 2 ≤ N ∧\n        ∀ n : ℕ, N ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sites are indexed by $0,1,\\ldots,n-1$, with Hilbert space $(\\mathbb C^q)^{\\otimes n}$. Layer $b$, for $0\\le b<d$, contains a two-site gate on every pair $(i,i+1)$ with $0\\le i<i+1<n$ and $i\\equiv b\\pmod 2$. Gates are independently sampled from normalized Haar measure on $U(q^2)$, including across layers. Idle sites carry the identity in each layer.",
+      "id": "fixed-open-boundary-layers",
+      "lean_fragment": "let atPair (i j : Fin n) (r : R) :\n              ((Fin q × Fin q) × (Fin q × Fin q)) ×\n              ((Fin q × Fin q) × (Fin q × Fin q)) :=\n            (((r.1.1 i, r.1.1 j), (r.1.2 i, r.1.2 j)),\n             ((r.2.1 i, r.2.1 j), (r.2.2 i, r.2.2 j)))\n          let atSite (i : Fin n) (r : R) :\n              (Fin q × Fin q) × (Fin q × Fin q) :=\n            ((r.1.1 i, r.1.2 i), (r.2.1 i, r.2.2 i))\n          let layer (b : ℕ) : Matrix R R ℂ := fun r c =>\n            (Finset.univ.prod fun i : Fin n =>\n              if h : i.val + 1 < n then\n                if i.val % 2 = b % 2 then\n                  let j : Fin n := ⟨i.val + 1, h⟩\n                  haarEntry (Fin q × Fin q) ((q : ℂ)^2)\n                    (atPair i j r) (atPair i j c)\n                else 1\n              else 1) *\n            (Finset.univ.prod fun i : Fin n =>\n              if (i.val + 1 < n ∧ i.val % 2 = b % 2) ∨\n                  (0 < i.val ∧ (i.val - 1) % 2 = b % 2) then 1\n              else if atSite i r = atSite i c then 1 else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The exact Haar second moment used in the Lean target is the projector onto the two unnormalized identity and swap tensors: on a space of dimension $D\\ge 2$, these have Gram matrix with diagonal $D^2$ and off-diagonal $D$. Its inverse gives the matrix entries of the Haar projector.",
+      "id": "haar-projectors",
+      "lean_fragment": "let haarEntry (α : Type) (D : ℂ)\n              (r c : (α × α) × (α × α)) : ℂ :=\n            let idVec (x : (α × α) × (α × α)) : ℂ :=\n              if x.1 = x.2 then 1 else 0\n            let swapVec (x : (α × α) × (α × α)) : ℂ :=\n              if x.1 = (x.2.2, x.2.1) then 1 else 0\n            (idVec r * idVec c + swapVec r * swapVec c -\n              (idVec r * swapVec c + swapVec r * idVec c) / D) / (D^2 - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The reference $\\Phi_{\\mathrm{Haar}}$ is the same channel with $U$ Haar distributed on $U(q^n)$.",
+      "id": "global-haar-reference",
+      "lean_fragment": "let globalMoment : Matrix R R ℂ :=\n            haarEntry H ((q : ℂ)^n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $U$ be the chronological circuit product, with the earliest layer on the right. For every matrix $X$ on two copies of the system, set\n$$\n\\Phi_{n,q,d}(X)=\\mathbb E[(U^\\dagger\\otimes U^\\dagger)X(U\\otimes U)].\n$$",
+      "id": "circuit-moment-and-chronology",
+      "lean_fragment": "let circuitMoment (d : ℕ) : Matrix R R ℂ :=\n            (((List.range d).reverse).map layer).prod",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Complete positivity means that the Choi matrix is positive semidefinite.",
+      "id": "choi-test",
+      "lean_fragment": "let choi (M : Matrix R R ℂ) : Matrix R R ℂ := fun r c =>\n            M (r.1, c.1) (r.2, c.2)\n          let psd (A : Matrix R R ℂ) : Prop :=\n            (∀ i j : R, A i j = star (A j i)) ∧\n            ∀ z : R → ℂ,\n              0 ≤ (Finset.univ.sum fun i : R =>\n                Finset.univ.sum fun j : R => star (z i) * A i j * z j).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, both of the maps\n$$\n(1+\\epsilon)\\Phi_{\\mathrm{Haar}}-\\Phi_{n,q,d},\n\\qquad\n\\Phi_{n,q,d}-(1-\\epsilon)\\Phi_{\\mathrm{Haar}}\n$$\nmust be completely positive.",
+      "id": "two-sided-multiplicative-design",
+      "lean_fragment": "∃ d : ℕ, (d : ℝ) ≤ C * Real.log (n : ℝ) ∧\n            (let J := choi (circuitMoment d)\n             let JH := choi globalMoment\n             psd ((1 + (ε : ℂ)) • JH - J) ∧\n             psd (J - (1 - (ε : ℂ)) • JH))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9941538e98662caa77bc160030e31bb6d4542bdc",
+  "reading": {
+    "en": {
+      "contribution": "The target fixes the open-boundary circuit and asks for a logarithmic upper bound for every fixed local dimension and every fixed tolerance between zero and one. It expresses the two completely positive comparisons using exact Haar moments and finite Choi matrices.",
+      "credit": "Daniel Belkin, James Allen and Bryan K. Clark pose the question and report numerical evidence for open boundaries in the second version of their preprint. Their paper cites earlier work on collision bounds and on logarithmic design depth for brickworks with selected gates removed.",
+      "motivation": "Collision probabilities approach their Haar values on a logarithmic depth scale. The authors ask whether a full brickwork circuit can attain the same depth order for the stronger requirement of multiplicative agreement across all two-copy experiments.",
+      "statement": "For the full, fixed one-dimensional brickwork architecture with open boundaries, is the depth required to form a multiplicative approximate unitary two-design at most logarithmic in the number of sites? This is the logarithmic-depth upper-bound question explicitly posed in the introduction and Section Four of the source.\n\nPrecisely, for every integer local dimension $q\\ge 2$ and every fixed accuracy $0<\\epsilon<1$, do there exist a real constant $C>0$ and an integer $N\\ge 2$ such that, for every integer $n\\ge N$, there is an integer depth $d\\ge 0$ satisfying\n$$d\\le C\\log n,$$\nfor which the brickwork second-moment channel $\\Phi_{n,q,d}$ is an $\\epsilon$-approximate unitary two-design in the multiplicative sense? Equivalently, both of the maps\n$$\n(1+\\epsilon)\\Phi_{\\mathrm{Haar}}-\\Phi_{n,q,d},\n\\qquad\n\\Phi_{n,q,d}-(1-\\epsilon)\\Phi_{\\mathrm{Haar}}\n$$\nmust be completely positive. Here $C$ and $N$ may depend on $q$ and $\\epsilon$. This would supply the logarithmic upper bound on the depth required for all experiments to converge, matching the logarithmic-in-system-size lower bound from collision probabilities.",
+      "title": "Logarithmic approximate two-design depth of the fixed open-boundary brickwork"
+    },
+    "zh": {
+      "contribution": "目标固定开放边界与完整交替层，对每个固定局部维数和介于零与一之间的固定误差阈值询问对数深度上界。形式化使用精确 Haar 矩和有限维 Choi 矩阵表达两侧完全正序。",
+      "credit": "Daniel Belkin、James Allen 和 Bryan K. Clark 在预印本第二版提出该问题，并报告开放边界架构的数值证据。原文引述了碰撞概率界以及删去部分门的砖墙架构达到对数设计深度的既有结果。",
+      "motivation": "碰撞概率在对数深度尺度上接近 Haar 参考值。原作者询问完整砖墙电路能否在同一深度量级达到更强的要求，使所有双拷贝实验都满足乘性误差界。",
+      "statement": "对于门的位置完全固定、保留全部交替层且具有开放边界的一维砖墙架构，形成乘性误差意义下的近似酉二设计所需深度是否至多为站点数的对数阶？这是原文引言及第四节明确提出的对数深度上界子问。\n\n确切地说，对于任意整数局部维数 $q\\ge 2$ 和任意固定精度 $0<\\epsilon<1$，是否存在实常数 $C>0$ 和整数 $N\\ge 2$，使得对于每个整数 $n\\ge N$，都存在整数深度 $d\\ge 0$ 满足\n$$d\\le C\\log n,$$\n并且砖墙的二阶矩通道 $\\Phi_{n,q,d}$ 构成乘性误差意义下的 $\\epsilon$-近似酉二设计？等价地，下列两个映射均须完全正：\n$$\n(1+\\epsilon)\\Phi_{\\mathrm{Haar}}-\\Phi_{n,q,d},\n\\qquad\n\\Phi_{n,q,d}-(1-\\epsilon)\\Phi_{\\mathrm{Haar}}.\n$$\n其中 $C$ 和 $N$ 可以依赖于 $q$ 和 $\\epsilon$。肯定答案将给出使所有实验收敛所需深度的对数阶上界，与碰撞概率导出的关于系统规模的对数阶下界相匹配。",
+      "title": "固定开放边界砖墙的近似二设计对数深度问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-054604-DE76-FixedOpenBoundaryBrickworkLogarithmicDesignDepth",
+  "review_scope": {
+    "boundary_cases": "The chain has genuine open endpoints. The layer convention handles odd and even site counts, identity layers and the empty circuit. Local and global Haar denominators are nonzero on the given domain.",
+    "correspondence": {
+      "conclusion": "Every sufficiently large site count must admit a natural layer depth bounded by a positive constant times the logarithm and satisfying both completely positive comparisons.",
+      "correspondence": "The two-copy Gram inverse computes each Haar moment. The ordered product of the layers realizes the circuit moment, and Choi reshuffling realizes each channel difference as a Hermitian quadratic form test.",
+      "definitions": "Section Two defines the adjoint-conjugation channel, its vectorized moment and multiplicative error. Appendix A presents the Choi characterization and the identity and swap permutation sector.",
+      "hypotheses": "The architecture has every eligible adjacent gate at alternating layer parities, independent Haar sampling and an identity at each idle site. The local dimension and tolerance are fixed before taking the asymptotic bound.",
+      "reviewer": "site-review-Brmnfxcm3PaCPEXpAfPTDfFJv3GO6v8pXdc4e-i5brg",
+      "scope": "The original question about the full fixed brickwork is restricted to the open-boundary architecture explicitly studied by the authors. The claim concerns the second moment and the order of the upper bound.",
+      "source_statement": "The introduction and Section Four ask for logarithmic design depth for the full fixed brickwork. The results subsection identifies the open-boundary case and supplies numerical evidence."
+    },
+    "dependencies": "The source correspondence uses the finite Choi criterion and the two-copy Haar projection onto the permutation commutant. The frozen target expresses the finite matrix operations directly in Mathlib.",
+    "domains": "The local dimension, site count and depth are natural numbers. The tolerance and depth constant are real, and all moment and Choi matrix entries are complex.",
+    "nonvacuity": "The tolerance interval contains positive values, and infinitely many site counts exceed any finite threshold. A depth must satisfy the two global comparisons as well as the explicit numerical bound.",
+    "preparer": "site-publication-9941538e98662caa77bc160030e31bb6d4542bdc",
+    "reviewer": "site-review-Brmnfxcm3PaCPEXpAfPTDfFJv3GO6v8pXdc4e-i5brg",
+    "source_sha256": "0af793ab9bfa7d84ebc5864ab9779b16a6625dfac62828fdf37c2a4c8f115c79",
+    "target_digest": "79c0402dd9cb24127d8903505ff864ecf3b00e53e15a57bf70c794dcabd71a72"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Daniel Belkin",
+      "James Allen",
+      "Bryan K. Clark"
+    ],
+    "locator": "Page two, Introduction, paragraph on the one-dimensional brickwork. Page ten, Section Four, subsection One, Prior work. Page eleven, Section Four, subsection Two, Results, open-boundary architecture.",
+    "path": "README.md",
+    "prior_credit": "Belkin, Allen and Clark pose logarithmic depth for the full fixed brickwork as an open expectation and provide numerical evidence for the open-boundary architecture. Their discussion credits earlier logarithmic-depth anticoncentration bounds to Dalzell and logarithmic-depth approximate designs for architectures with some gates removed to Schuster, Haferkamp and Huang, and LaRacuente and Leditzky.",
+    "revision": "9941538e98662caa77bc160030e31bb6d4542bdc",
+    "sha256": "0af793ab9bfa7d84ebc5864ab9779b16a6625dfac62828fdf37c2a4c8f115c79"
+  },
+  "source_digest": "0af793ab9bfa7d84ebc5864ab9779b16a6625dfac62828fdf37c2a4c8f115c79",
+  "sources": {
+    "README.md": {
+      "sha256": "0af793ab9bfa7d84ebc5864ab9779b16a6625dfac62828fdf37c2a4c8f115c79"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∀ q : ℕ, 2 ≤ q →\n    ∀ ε : ℝ, 0 < ε → ε < 1 →\n    ∃ C : ℝ, 0 < C ∧\n      ∃ N : ℕ, 2 ≤ N ∧\n        ∀ n : ℕ, N ≤ n →\n          let H := Fin n → Fin q\n          let K := H × H\n          let R := K × K\n          let haarEntry (α : Type) (D : ℂ)\n              (r c : (α × α) × (α × α)) : ℂ :=\n            let idVec (x : (α × α) × (α × α)) : ℂ :=\n              if x.1 = x.2 then 1 else 0\n            let swapVec (x : (α × α) × (α × α)) : ℂ :=\n              if x.1 = (x.2.2, x.2.1) then 1 else 0\n            (idVec r * idVec c + swapVec r * swapVec c -\n              (idVec r * swapVec c + swapVec r * idVec c) / D) / (D^2 - 1)\n          let atPair (i j : Fin n) (r : R) :\n              ((Fin q × Fin q) × (Fin q × Fin q)) ×\n              ((Fin q × Fin q) × (Fin q × Fin q)) :=\n            (((r.1.1 i, r.1.1 j), (r.1.2 i, r.1.2 j)),\n             ((r.2.1 i, r.2.1 j), (r.2.2 i, r.2.2 j)))\n          let atSite (i : Fin n) (r : R) :\n              (Fin q × Fin q) × (Fin q × Fin q) :=\n            ((r.1.1 i, r.1.2 i), (r.2.1 i, r.2.2 i))\n          let layer (b : ℕ) : Matrix R R ℂ := fun r c =>\n            (Finset.univ.prod fun i : Fin n =>\n              if h : i.val + 1 < n then\n                if i.val % 2 = b % 2 then\n                  let j : Fin n := ⟨i.val + 1, h⟩\n                  haarEntry (Fin q × Fin q) ((q : ℂ)^2)\n                    (atPair i j r) (atPair i j c)\n                else 1\n              else 1) *\n            (Finset.univ.prod fun i : Fin n =>\n              if (i.val + 1 < n ∧ i.val % 2 = b % 2) ∨\n                  (0 < i.val ∧ (i.val - 1) % 2 = b % 2) then 1\n              else if atSite i r = atSite i c then 1 else 0)\n          let globalMoment : Matrix R R ℂ :=\n            haarEntry H ((q : ℂ)^n)\n          let circuitMoment (d : ℕ) : Matrix R R ℂ :=\n            (((List.range d).reverse).map layer).prod\n          let choi (M : Matrix R R ℂ) : Matrix R R ℂ := fun r c =>\n            M (r.1, c.1) (r.2, c.2)\n          let psd (A : Matrix R R ℂ) : Prop :=\n            (∀ i j : R, A i j = star (A j i)) ∧\n            ∀ z : R → ℂ,\n              0 ≤ (Finset.univ.sum fun i : R =>\n                Finset.univ.sum fun j : R => star (z i) * A i j * z j).re\n          ∃ d : ℕ, (d : ℝ) ≤ C * Real.log (n : ℝ) ∧\n            (let J := choi (circuitMoment d)\n             let JH := choi globalMoment\n             psd ((1 + (ε : ℂ)) • JH - J) ∧\n             psd (J - (1 - (ε : ℂ)) • JH))\n",
+    "state": "preparing",
+    "target_digest": "79c0402dd9cb24127d8903505ff864ecf3b00e53e15a57bf70c794dcabd71a72"
+  },
+  "target_id": "proposition"
+}
