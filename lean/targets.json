@@ -24,6 +24,30 @@
           "value": "证明或否证在每个固定局部维数及固定精度下，保留全部门的开放边界砖墙达到乘性误差意义下近似酉二设计的对数深度上界。"
         }
       },
+      "review": {
+        "boundary_cases": "The chain has genuine open endpoints. The layer convention handles odd and even site counts, identity layers and the empty circuit. Local and global Haar denominators are nonzero on the given domain.",
+        "correspondence": {
+          "conclusion": "Every sufficiently large site count must admit a natural layer depth bounded by a positive constant times the logarithm and satisfying both completely positive comparisons.",
+          "correspondence": "The two-copy Gram inverse computes each Haar moment. The ordered product of the layers realizes the circuit moment, and Choi reshuffling realizes each channel difference as a Hermitian quadratic form test.",
+          "definitions": "Section Two defines the adjoint-conjugation channel, its vectorized moment and multiplicative error. Appendix A presents the Choi characterization and the identity and swap permutation sector.",
+          "hypotheses": "The architecture has every eligible adjacent gate at alternating layer parities, independent Haar sampling and an identity at each idle site. The local dimension and tolerance are fixed before taking the asymptotic bound.",
+          "reviewer": "site-review-Brmnfxcm3PaCPEXpAfPTDfFJv3GO6v8pXdc4e-i5brg",
+          "scope": "The original question about the full fixed brickwork is restricted to the open-boundary architecture explicitly studied by the authors. The claim concerns the second moment and the order of the upper bound.",
+          "source_statement": "The introduction and Section Four ask for logarithmic design depth for the full fixed brickwork. The results subsection identifies the open-boundary case and supplies numerical evidence."
+        },
+        "dependencies": "The source correspondence uses the finite Choi criterion and the two-copy Haar projection onto the permutation commutant. The frozen target expresses the finite matrix operations directly in Mathlib.",
+        "domains": "The local dimension, site count and depth are natural numbers. The tolerance and depth constant are real, and all moment and Choi matrix entries are complex.",
+        "evidence": {
+          "audit_sha256": "4f59e9f237988167065c95bce72f28f82fc011a42ff9f8eab3e94dcf2bf868f6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c85d8ec0c79d8f3ee41d9486338eb20df85a92aa86850885bbea229af56c5eb7"
+        },
+        "nonvacuity": "The tolerance interval contains positive values, and infinitely many site counts exceed any finite threshold. A depth must satisfy the two global comparisons as well as the explicit numerical bound.",
+        "preparer": "site-publication-9941538e98662caa77bc160030e31bb6d4542bdc",
+        "reviewer": "site-review-Brmnfxcm3PaCPEXpAfPTDfFJv3GO6v8pXdc4e-i5brg",
+        "source_sha256": "0af793ab9bfa7d84ebc5864ab9779b16a6625dfac62828fdf37c2a4c8f115c79",
+        "target_digest": "79c0402dd9cb24127d8903505ff864ecf3b00e53e15a57bf70c794dcabd71a72"
+      },
       "source": {
         "authors": [
           "Daniel Belkin",
@@ -36,7 +60,7 @@
         "revision": "9941538e98662caa77bc160030e31bb6d4542bdc",
         "sha256": "0af793ab9bfa7d84ebc5864ab9779b16a6625dfac62828fdf37c2a4c8f115c79"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "79c0402dd9cb24127d8903505ff864ecf3b00e53e15a57bf70c794dcabd71a72"
     }
   }
